@@ -1,0 +1,28 @@
+# Brain Tumor Segmentation — dependencies
+# Install with: pip install -r requirements.txt
+
+# Core deep learning
+torch>=2.0.0
+torchvision>=0.15.0
+torchmetrics>=1.0.0
+
+# Data loading & numerics
+scipy>=1.10.0
+numpy>=1.24.0
+h5py>=3.8.0          # some .mat files are HDF5 format (MATLAB v7.3+)
+
+# Image processing
+opencv-python>=4.7.0
+scikit-image>=0.21.0
+SimpleITK>=2.2.0     # N4ITK bias field correction
+
+# Fuzzy clustering
+scikit-fuzzy>=0.4.2
+
+# Config & utilities
+pyyaml>=6.0
+tqdm>=4.65.0
+matplotlib>=3.7.0
+
+# Optional: experiment tracking
+# tensorboard>=2.13.0

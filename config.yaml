@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────
+# Brain Tumor Segmentation — master config
+# All hyperparameters live here, never hardcoded
+# ─────────────────────────────────────────────
+
+data:
+  root: "data/raw"
+  processed_dir: "data/processed"
+  image_size: [256, 256]        # resize all slices to this
+  num_folds: 5                  # use cvind.mat CV splits
+
+# ── Preprocessing ablation switches ──────────
+# Set any to false to test its contribution (Gap 1)
+preprocessing:
+  bias_correction: true         # N4ITK bias field correction (SimpleITK)
+  normalization: true           # Z-score per slice
+  denoising: true               # Gaussian / median filter
+  clahe: true                   # contrast-limited adaptive histogram eq.
+  clahe_clip_limit: 2.0
+  clahe_tile_grid: [8, 8]
+
+# ── Feature extraction ────────────────────────
+features:
+  edge: true                    # Sobel / Canny
+  texture: true                 # GLCM (contrast, homogeneity, energy)
+  entropy: true                 # local entropy (window 9)
+  frequency: true               # FFT magnitude
+
+# ── FCM clustering ────────────────────────────
+fcm:
+  n_clusters: 4
+  fuzziness: 2.0                # m parameter (>1)
+  max_iter: 150
+  error_threshold: 0.005
+  use_fcm_guidance: true        # feed FCM map into CNN as extra channel
+
+# ── U-Net model ───────────────────────────────
+model:
+  in_channels: 1                # +1 if use_fcm_guidance is true
+  out_channels: 1               # binary segmentation
+  base_filters: 64
+  depth: 4                      # encoder depth (number of downsampling steps)
+  dropout: 0.3
+
+# ── Loss function ablation ────────────────────
+# Options: "cross_entropy" | "dice" | "hybrid"  (Gap 4)
+loss:
+  type: "hybrid"
+  alpha: 0.5                    # weight for CE in hybrid: alpha*CE + (1-alpha)*Dice
+
+# ── Training ──────────────────────────────────
+training:
+  fold: 1                       # which CV fold to use as test (1–5)
+  epochs: 50
+  batch_size: 16
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  scheduler: "cosine"           # "cosine" | "step" | "none"
+  patience: 10                  # early stopping patience
+  num_workers: 2
+  seed: 42
+
+# ── Output ────────────────────────────────────
+output:
+  experiments_dir: "experiments"
+  # Run name is auto-generated from active settings, e.g.:
+  # run_hybrid_full_preproc_fold1
+  save_predictions: true        # save visual mask overlays
+  save_best_only: true
