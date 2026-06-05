@@ -1,0 +1,79 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+venv_linux/
+mini_project/.venv/
+mini_project/venv_linux/
+mini_project/computer_visison_minin_project/
+mini_project/computer visison minin project/
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+
+# Jupyter and notebooks
+.ipynb_checkpoints/
+
+# Environment and local config
+.env
+.env.*
+!.env.example
+*.local
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Computer vision / ML generated artifacts
+mini_project/results/
+results/
+runs/
+outputs/
+checkpoints/
+logs/
+wandb/
+mlruns/
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+
+# Local dataset files
+mini_project/1512427/brainTumorDataPublic_*/
+*.mat
+!mini_project/1512427/README*.txt
+
+# Archives and compressed data
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
